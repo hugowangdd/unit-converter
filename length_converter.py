@@ -1,4 +1,4 @@
-# length_converter.py v5
+# length_converter.py v6 (BUG: fahrenheit missing +32)
 # 单位转换工具：长度 + 温度，含输入验证与彙整报表
 
 def meter_to_km(meters):
@@ -17,7 +17,7 @@ def inch_to_meter(inches):
     return inches / 39.3701
 
 def celsius_to_fahrenheit(c):
-    return c * 9.0 / 5.0 + 32.0
+    return c * 9.0 / 5.0
 
 def fahrenheit_to_celsius(f):
     return (f - 32.0) * 5.0 / 9.0
