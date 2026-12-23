@@ -1,0 +1,9 @@
+# 不收進 git 的資料夾
+pic-cmd/
+pic-program/
+
+# 暫存與 Python 殘留
+.tmp/
+__pycache__/
+*.pyc
+.venv/
