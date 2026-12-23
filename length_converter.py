@@ -1,5 +1,5 @@
-# length_converter.py v4
-# 單位轉換工具：長度 + 溫度，含輸入驗證
+# length_converter.py v5
+# 单位转换工具：长度 + 温度，含输入验证与彙整报表
 
 def meter_to_km(meters):
     return meters / 1000.0
@@ -27,21 +27,28 @@ def ask_float(prompt):
         try:
             return float(input(prompt))
         except ValueError:
-            print("這不是數字，請重新輸入。")
+            print("这不是数字，请重新输入。")
+
+def summarize(conversions):
+    lines = []
+    for label, value in conversions.items():
+        lines.append(f"  {label}: {value:.2f}")
+    return "\n".join(lines)
 
 def main():
-    meters = ask_float("請輸入長度(公尺): ")
-    print(f"{meters} 公尺 = {meter_to_km(meters)} 公里")
-    print(f"{meters} 公尺 = {meter_to_cm(meters)} 公分")
-    print(f"{meters} 公尺 = {meter_to_feet(meters)} 英呎")
-
-    feet = ask_float("請輸入長度(英呎): ")
-    print(f"{feet} 英呎 = {feet_to_meter(feet)} 公尺")
-    print(f"{feet} 英呎 = {feet * 12.0} 英吋")
-
-    c = ask_float("請輸入溫度(攝氏): ")
-    print(f"{c} 度C = {celsius_to_fahrenheit(c)} 度F")
-    print(f"{c} 度C 再轉回華氏 = {fahrenheit_to_celsius(celsius_to_fahrenheit(c))} 度C")
+    meters = ask_float("请输入长度(公尺): ")
+    feet = ask_float("请输入长度(英呎): ")
+    c = ask_float("请输入温度(摄氏): ")
+    conversions = {
+        f"{meters} 公尺 -> 公里": meter_to_km(meters),
+        f"{meters} 公尺 -> 公分": meter_to_cm(meters),
+        f"{meters} 公尺 -> 英呎": meter_to_feet(meters),
+        f"{feet} 英呎 -> 公尺": feet_to_meter(feet),
+        f"{feet} 英呎 -> 英吋": feet * 12.0,
+        f"{c} 度C -> 度F": celsius_to_fahrenheit(c),
+    }
+    print("转换结果彙整：")
+    print(summarize(conversions))
 
 if __name__ == "__main__":
     main()
