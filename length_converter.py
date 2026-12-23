@@ -1,5 +1,5 @@
-# length_converter.py v5
-# 单位转换工具：长度 + 温度，含输入验证与彙整报表
+# length_converter.py v7
+# 單位轉換工具：長度 + 溫度，含輸入驗證、彙整報表與參考表
 
 def meter_to_km(meters):
     return meters / 1000.0
@@ -27,7 +27,7 @@ def ask_float(prompt):
         try:
             return float(input(prompt))
         except ValueError:
-            print("这不是数字，请重新输入。")
+            print("這不是數字，請重新輸入。")
 
 def summarize(conversions):
     lines = []
@@ -35,10 +35,15 @@ def summarize(conversions):
         lines.append(f"  {label}: {value:.2f}")
     return "\n".join(lines)
 
+def show_temperature_table():
+    print("攝氏 -> 華氏參考表：")
+    for c in [0, 20, 37, 100]:
+        print(f"  {c} 度C = {celsius_to_fahrenheit(c)} 度F")
+
 def main():
-    meters = ask_float("请输入长度(公尺): ")
-    feet = ask_float("请输入长度(英呎): ")
-    c = ask_float("请输入温度(摄氏): ")
+    meters = ask_float("請輸入長度(公尺): ")
+    feet = ask_float("請輸入長度(英呎): ")
+    c = ask_float("請輸入溫度(攝氏): ")
     conversions = {
         f"{meters} 公尺 -> 公里": meter_to_km(meters),
         f"{meters} 公尺 -> 公分": meter_to_cm(meters),
@@ -47,8 +52,9 @@ def main():
         f"{feet} 英呎 -> 英吋": feet * 12.0,
         f"{c} 度C -> 度F": celsius_to_fahrenheit(c),
     }
-    print("转换结果彙整：")
+    print("轉換結果彙整：")
     print(summarize(conversions))
+    show_temperature_table()
 
 if __name__ == "__main__":
     main()
